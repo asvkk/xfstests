@@ -219,6 +219,7 @@ tags
 /src/truncate
 /src/t_btrfs_received_uuid_ioctl
 /src/btrfs_ioctl
+/src/btrfs_nocompress_race
 /src/dio-read-into-mmap
 
 # Symlinked files

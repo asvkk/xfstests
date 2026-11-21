@@ -1,0 +1,34 @@
+#! /bin/bash
+# SPDX-License-Identifier: GPL-2.0
+# Copyright (c) 2026 Karthick Kumaran
+#
+# FS QA Test No. 365
+#
+# Race an inode attribute change (FS_IOC_FSSETXATTR toggling NODUMP) against
+# compressed writeback of data that passes the compression heuristic but does
+# not compress.  Writeback marks such inodes NOCOMPRESS from a worker thread,
+# without the inode lock, while btrfs_fileattr_set() used to write back a stale
+# copy of the inode flags, so one of the two updates could be lost.
+#
+. ./common/preamble
+_begin_fstest auto compress attr
+
+_require_scratch
+_require_test_program "btrfs_nocompress_race"
+
+_fixed_by_kernel_commit xxxxxxxxxxxx \
+	"btrfs: fix lost inode flag updates between writeback and fileattr_set"
+
+_scratch_mkfs >> $seqres.full 2>&1
+# Plain "compress" (not compress-force), so failed compression sets NOCOMPRESS.
+_scratch_mount -o compress
+
+iterations=$((500 * TIME_FACTOR))
+$here/src/btrfs_nocompress_race $SCRATCH_MNT $iterations 256 >> $seqres.full 2>&1
+ret=$?
+[ $ret -eq 1 ] && echo "lost inode flag update detected, see $seqres.full"
+[ $ret -eq 2 ] && _fail "test helper setup error, see $seqres.full"
+
+echo "Silence is golden"
+status=0
+exit

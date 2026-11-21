@@ -37,7 +37,7 @@ LINUX_TARGETS = dirstress fill fill2 getpagesize holes lstat64 \
 	fscrypt-crypt-util bulkstat_null_ocount splice-test chprojid_fail \
 	detached_mounts_propagation ext4_resize t_readdir_3 splice2pipe \
 	uuid_ioctl t_snapshot_deleted_subvolume fiemap-fault min_dio_alignment \
-	rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof \
+	rw_hint btrfs_ioctl refluxfs xfs-exchange-to-eof btrfs_nocompress_race \
 	xfs-exchange-to-dirty-eof xfs-swapext-reflink
 
 EXTRA_EXECS = dmerror fill2attr fill2fs fill2fs_check scaleread.sh \
